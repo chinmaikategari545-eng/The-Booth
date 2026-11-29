@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#250b15">
+<title>The Booth</title>
+<link rel="stylesheet" href="booth-editor.css">
+<script src="booth-editor.js" defer></script>
+</head>
+<body>
+<header class="top"><a href="./" class="brand"><i>✦</i> The Booth</a></header>
+<main>
+<section id="welcome" class="landing">
+  <div class="intro"><p class="eyebrow">THE HOLIDAY PHOTO BOOTH</p>
+  <h1>Step into<br>the <em>booth.</em></h1>
+  <p class="lede">Eight playful poses, two vintage photo strips.<br>A little keepsake for the holidays.</p>
+  <div class="actions"><button id="start" class="primary">Start session</button><button id="demo" class="quiet">Try with sample photos</button></div>
+  <p id="camera-error" class="error" role="status"></p>
+  </div>
+  <div class="showcase" aria-hidden="true">
+    <div class="panel"><span class="screw"></span><span class="screw right"></span><span class="spark">✧</span><span class="spark second">✦</span>
+    <div class="slot"></div><div class="samples" id="samples"></div>
+    </div>
+  </div>
+</section>
+<section id="shoot" class="shoot" hidden>
+  <div class="shoot-top"><button id="leave" class="quiet">Leave booth</button><span id="progress" class="eyebrow"></span></div>
+  <h2 id="pose-title"></h2>
+  <div class="camera"><div class="camera-top"><span class="lens"></span><span class="light"></span></div><div class="view">
+    <video id="video" autoplay playsinline muted></video><strong id="count"></strong><div id="flash"></div>
+  </div></div>
+  <p id="cue" aria-live="polite"></p>
+  <div id="thumbs" class="thumbs" aria-label="Captured photos"></div>
+</section>
+<section id="finish" class="finish" hidden>
+  <div class="result-view"><h2>Fresh from the booth.</h2><div class="print-slot"></div><div id="prints" class="prints"></div>
+    <fieldset class="strip-color-editor">
+      <legend>Change strip color</legend>
+      <div class="strip-presets" id="backgrounds"></div>
+    </fieldset>
+  </div>
+  <div class="editor">
+    <p class="eyebrow">PHOTO STRIPS</p><h2>Make it yours</h2>
+    <fieldset><legend>Border</legend><div class="choices" id="frames"><button data-frame="berry">Cranberry</button><button data-frame="green">Evergreen</button><button data-frame="black">Classic</button></div></fieldset>
+    <fieldset><legend>Photo color</legend><div class="choices" id="filters"><button data-filter="color">Original</button><button data-filter="mono">Black &amp; white</button><button data-filter="blue">Blue</button><button data-filter="red">Red</button></div></fieldset>
+    <label for="caption">Strip caption</label><input id="caption" maxlength="24" placeholder="The Booth">
+    <fieldset class="decorator">
+      <legend>Decorate your strips</legend>
+      <p class="decor-help">Choose a strip, add a sticker or text, then drag it into place.</p>
+      <div class="choices" id="decor-target" aria-label="Strip to decorate">
+        <button data-target="0" aria-pressed="true">Left strip</button>
+        <button data-target="1" aria-pressed="false">Right strip</button>
+      </div>
+      <div class="choices sticker-palette" id="sticker-palette" aria-label="Stickers"></div>
+      <form id="decor-form" class="decor-form">
+        <label for="decor-text">Custom text</label>
+        <input id="decor-text" maxlength="30" placeholder="Happy holidays">
+        <button type="submit">Add text</button>
+      </form>
+      <label for="decor-style">Text style</label>
+      <select id="decor-style"><option value="script">Italic serif</option><option value="serif">Serif</option><option value="bold">Bold</option></select>
+      <label for="decor-color">Decoration color</label>
+      <select id="decor-color"><option value="#fff1df">Ivory</option><option value="#f790a8">Pink</option><option value="#c9e1b5">Sage</option><option value="#1a3762">Ink blue</option></select>
+      <label for="decor-size">Decoration size</label>
+      <input type="range" id="decor-size" min="15" max="110" value="44">
+      <div class="choices">
+        <button id="remove-decor" disabled>Remove selected</button>
+        <button id="undo-decor" disabled>Undo</button>
+        <button id="clear-decor" disabled>Clear decorations</button>
+      </div>
+      <p class="decor-help">You can also focus an item and move it with the arrow keys.</p>
+    </fieldset>
+    <fieldset><legend>Download format</legend><div class="choices" id="formats"><button data-format="strips">Photo strips</button><button data-format="story">9:16 Story</button></div></fieldset>
+    <button id="download" class="primary">Download PNG</button><p id="download-status" role="status" class="error"></p>
+    <button id="reset" class="quiet">Start over</button>
+  </div>
+</section>
+</main>
+<footer><span>The Booth</span><span>Your camera photos stay on this device.</span></footer>
+</body>
+</html>
